@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+node_modules/
+index.json
+*.log
+runs/
+.env*
+*.Civ7Save
+*.blp
