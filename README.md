@@ -4,6 +4,16 @@ Unofficial local MCP server for Civilization VII mod authors on Windows and Stea
 
 **中文** · 这是本地 MCP 服务，默认只读。可以用 Codex，也可以在 Cline 中选择 DeepSeek。先按下方步骤安装，再让助手调用 `civ7_status` 检查路径。订阅创意工坊模组不会自动安装本工具。请勿上传本机索引、存档或日志。
 
+## AI art and voice workflows · AI 美术与配音
+
+**中文**　本项目公开的是模组开发和自动化测试工具。AI 美术与配音涉及创作者授权、配音者的知情同意和作品署名等伦理问题。出于这些考虑，本仓库不提供相关生成工具，也不计划持续公开这两类工作流的详细操作步骤、模型配置或参考素材。
+
+欢迎把这里的设计思路作为学习和实验的起点。例如，可以把素材制作、人工审核和游戏内验证分开，用自己创作或已获授权的素材，独立测试模型摆放、台词触发和音量。发布作品时，建议注明素材来源和 AI 参与的环节。
+
+**English**　This repository focuses on mod development and automated testing. AI-generated art and voice work raise ethical questions about permission to use creative work, informed consent from the person whose voice is used, and attribution. For these reasons, the repository does not include art or voice generation tools. We do not plan to publish or maintain step-by-step guides, model settings, or reference assets for these workflows.
+
+We welcome developers who want to learn from the design and experiment independently. For example, separate asset creation, human review, and in-game testing. With assets you created or have permission to use, you can test model placement, dialogue triggers, and audio levels independently of how the assets were made. When sharing your work, we encourage you to credit your sources and describe where AI was involved.
+
 ## Windows x64 · 一键安装
 
 [Download the Windows installer / 下载安装器](https://github.com/zh19980811/Civ7-Modding-Agent/releases/latest/download/Civ7-Modding-Agent-Setup-x64.exe) · [SHA-256](https://github.com/zh19980811/Civ7-Modding-Agent/releases/latest/download/SHA256SUMS.txt)
