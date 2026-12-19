@@ -7,3 +7,5 @@ runs/
 .env*
 *.Civ7Save
 *.blp
+build/
+dist/

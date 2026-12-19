@@ -4,7 +4,23 @@ Unofficial local MCP server for Civilization VII mod authors on Windows and Stea
 
 **中文** · 这是本地 MCP 服务，默认只读。可以用 Codex，也可以在 Cline 中选择 DeepSeek。先按下方步骤安装，再让助手调用 `civ7_status` 检查路径。订阅创意工坊模组不会自动安装本工具。请勿上传本机索引、存档或日志。
 
-## Install
+## Windows x64 · 一键安装
+
+[Download the Windows installer / 下载安装器](https://github.com/zh19980811/Civ7-Modding-Agent/releases/latest/download/Civ7-Modding-Agent-Setup-x64.exe) · [SHA-256](https://github.com/zh19980811/Civ7-Modding-Agent/releases/latest/download/SHA256SUMS.txt)
+
+1. 关闭要配置的客户端。运行安装器，可多选 Codex、Cline（VS Code 默认配置或 CLI）、Cursor 和 Claude Desktop。其他客户端请选择导出 JSON。
+2. 核对 Steam 游戏目录下的 `Base/modules`，留空可跳过索引。建议先用默认只读模式。勾选实机测试前请备份存档并核对路径。
+3. 点击「安装并验证」。完成后重新打开客户端，新建对话并输入「调用 civ7_status 检查游戏环境」。使用 DeepSeek 时，在 Cline 内选择模型并配置密钥。
+4. 不会改动已存在的同名手动配置。发生冲突时选择导出 JSON，手动合并。配置备份位于原文件旁边，可能含隐私信息，请勿上传。
+
+The unsigned offline setup includes Python, Node.js, Acorn and the Python dependencies. Close your clients, select the targets, confirm the game directory and click **Install and verify**. Restart the clients and ask for `civ7_status`. This installs the server for the current Windows user. Client software, API keys and the game are separate. The setup checks the server over stdio before writing settings. It cannot test your model provider credentials. No admin rights or client auto-approval are requested.
+
+- Config targets use the default user profiles. For custom profiles and other clients select **Export JSON** and merge the generated entry. JSON with comments is unsupported.
+- Backups are stored beside the original files with a `.civ7-*.bak` suffix. Protect them like the original configs. Each installation uses a separate folder under `%LOCALAPPDATA%/Civ7ModdingAgent`. Old installations and test backups remain available.
+- To remove the integration, close the clients, remove only the `civ7-agent` entry from each client and restart it. Preserve any saves before removing unused installation folders. Re-run setup to rebuild the index or change test permissions.
+- [Build the installer and inspect configuration paths](installer/README.md)
+
+## Install from source
 
 Use Python 3.11+ and Git. Node.js 22+ is needed for script indexing. In PowerShell, choose a writable directory outside the game's Mods folder.
 
