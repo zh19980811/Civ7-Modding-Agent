@@ -30,6 +30,8 @@ def civ7_status() -> dict[str, Any]:
         autosaves=(cfg.saves / "auto").is_dir(),
         index=(base / "index.json").is_file(),
         live=cfg.enabled,
+        workshop_sdk=cfg.uploader_dir() is not None,
+        workshop_write=cfg.workshop_write,
     )
 
 
@@ -134,6 +136,106 @@ if cfg.enabled:
                     creationflags=subprocess.CREATE_NO_WINDOW,
                 )
             return dict(started=True, pid=process.pid)
+
+
+def _workshop_locales(
+    item_id,
+    schinese_title,
+    schinese_description,
+    english_title,
+    english_description,
+    apply=False,
+    confirm_item_id=None,
+    preview_sha256=None,
+):
+    import subprocess
+
+    def entry(t, d):
+        return dict(title=t.strip(), description=d.replace("\r\n", "\n").strip())
+
+    target = (
+        dict(
+            schinese=entry(schinese_title, schinese_description),
+            english=entry(english_title, english_description),
+        )
+        if any(
+            [schinese_title, schinese_description, english_title, english_description]
+        )
+        else {}
+    )
+    payload = dict(
+        item_id=item_id,
+        target=target,
+        apply=apply,
+        confirm_item_id=confirm_item_id,
+        preview_sha256=preview_sha256,
+    )
+    if sys.platform != "win32":
+        raise RuntimeError("Requires Windows and Steam")
+    if apply and not cfg.workshop_write:
+        raise PermissionError("Workshop writes disabled")
+    with lock:
+        proc = subprocess.run(
+            [sys.executable, "-I", "-B", str(base / "workshop_locales.py")],
+            input=json.dumps(payload).encode(),
+            capture_output=True,
+            check=False,
+            timeout=420,
+        )
+    lines = proc.stdout.decode("utf8", "replace").splitlines()
+    if proc.returncode or not lines or not lines[-1].startswith("LANG_RESULT "):
+        raise ValueError(
+            str([s for s in lines if s.startswith(("Backup ", "Submitted "))])
+            + proc.stderr.decode("utf8", "replace")[-550:]
+        )
+    return json.loads(lines[-1][12:])
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=True))
+def workshop_locales_preview(
+    item_id: int,
+    schinese_title: str = "",
+    schinese_description: str = "",
+    english_title: str = "",
+    english_description: str = "",
+) -> dict[str, Any]:
+    """Read owned Civ VII Steam Workshop item in both locales. Supply all four texts to preview and obtain a hash before updating. Missing translations may fall back to English."""
+    return _workshop_locales(
+        item_id,
+        schinese_title,
+        schinese_description,
+        english_title,
+        english_description,
+    )
+
+
+if cfg.workshop_write:
+
+    @mcp.tool(
+        annotations=ToolAnnotations(
+            readOnlyHint=False, destructiveHint=True, openWorldHint=True
+        )
+    )
+    def workshop_locales_update(
+        item_id: int,
+        schinese_title: str,
+        schinese_description: str,
+        english_title: str,
+        english_description: str,
+        confirm_item_id: int,
+        preview_sha256: str,
+    ) -> dict[str, Any]:
+        """Only after user authorization, submit separate schinese and english metadata to an existing owned Civ VII item. Requires matching preview and repeated item ID. Never sends files, tags or visibility. On partial failure preview again."""
+        return _workshop_locales(
+            item_id,
+            schinese_title,
+            schinese_description,
+            english_title,
+            english_description,
+            True,
+            confirm_item_id,
+            preview_sha256,
+        )
 
 
 if __name__ == "__main__":

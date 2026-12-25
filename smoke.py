@@ -13,12 +13,17 @@ async def check(live):
     params = StdioServerParameters(
         command=sys.executable,
         args=["-I", "-B", str(Path(__file__).resolve().with_name("server.py"))],
-        env={"CIV7_ENABLE_LIVE": str(int(live))},
+        env={
+            "CIV7_ENABLE_LIVE": str(int(live)),
+            "CIV7_ENABLE_WORKSHOP_WRITE": str(int(live)),
+        },
     )
     async with stdio_client(params) as (r, w), ClientSession(r, w) as client:
         await client.initialize()
         names = {t.name for t in (await client.list_tools()).tools}
         assert ("civ7_start_test" in names) == (live and os.name == "nt")
+        assert "workshop_locales_preview" in names
+        assert ("workshop_locales_update" in names) == (live and os.name == "nt")
         for name in ("civ7_status", "civ7_results", "civ7_mods"):
             result = await client.call_tool(name, {})
             assert not result.isError, result.content

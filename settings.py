@@ -52,3 +52,38 @@ def validate(age, types, babel):
         or saves.name.lower() != "single"
     ):
         raise RuntimeError("Check live mode and paths")
+
+
+workshop_write = os.name == "nt" and os.getenv("CIV7_ENABLE_WORKSHOP_WRITE") == "1"
+
+
+def uploader_dir():
+    """Locate the installed Civ VII development tools, including other Steam libraries."""
+    override = os.getenv("CIV7_UPLOADER_DIR")
+    if override:
+        candidates = [Path(override)]
+    else:
+        roots = [steam.parent]
+        vdf = steam.parent / "steamapps/libraryfolders.vdf"
+        if vdf.is_file():
+            paths = re.findall(
+                r'"path"\s+"([^"]+)"',
+                vdf.read_text(encoding="utf-8-sig", errors="replace"),
+                re.IGNORECASE,
+            )
+            roots.extend(Path(p.replace("\\\\", "\\")) for p in paths)
+        candidates = [
+            p
+            / "steamapps/common"
+            / (game_name + " Development Tools")
+            / "SteamWorkshopUploader/Win64"
+            for p in roots
+        ]
+    return next(
+        (
+            p
+            for p in candidates
+            if p.is_absolute() and (p / "steam_api64.dll").is_file()
+        ),
+        None,
+    )

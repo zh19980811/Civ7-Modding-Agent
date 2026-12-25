@@ -4,6 +4,14 @@ Unofficial local MCP server for Civilization VII mod authors on Windows and Stea
 
 **中文** · 这是本地 MCP 服务，默认只读。可以用 Codex，也可以在 Cline 中选择 DeepSeek。先按下方步骤安装，再让助手调用 `civ7_status` 检查路径。订阅创意工坊模组不会自动安装本工具。请勿上传本机索引、存档或日志。
 
+## Steam Workshop · 创意工坊
+
+[双语发布教程与 Agent 操作步骤 / Bilingual publishing guide and agent workflow](WORKSHOP.md)
+
+可分别预览和更新自己已有条目的简体中文和英文标题、简介。默认仅提供预览，写入需单独启用并经作者确认。此功能不上传模组文件。
+
+Preview separate Simplified Chinese and English titles and descriptions on your existing items. Updates require explicit opt-in and author approval. Mod files remain untouched.
+
 ## AI art and voice workflows · AI 美术与配音
 
 **中文**　本项目公开的是模组开发和自动化测试工具。AI 美术与配音涉及创作者授权、配音者的知情同意和作品署名等伦理问题。出于这些考虑，本仓库不提供相关生成工具，也不计划持续公开这两类工作流的详细操作步骤、模型配置或参考素材。
@@ -96,4 +104,4 @@ Optional example with the separately installed Tower of Babel mod
 
 This mode temporarily removes the civic unlock and sets production cost to 1. It tries to found a capital and build on a legal tile, then starts autoplay for up to 12 turns. Compare the settler count and settlement cap before and after the matching wonder event. Terrain or other mods may prevent completion.
 
-The worker stores backups of auto and quick under runs/<token> and attempts to restore auto after a verified exit. It archives rotated saves under Civ7WonderQA beside Saves. If interrupted, close the game, inspect live.log and runs, check Mods/a-wonder-qa-temporary before restarting, and recover from your backup if needed. Never commit these artifacts. No Steam Workshop publishing, credentials, game binaries or game assets are bundled.
+The worker stores backups of auto and quick under runs/<token> and attempts to restore auto after a verified exit. It archives rotated saves under Civ7WonderQA beside Saves. If interrupted, close the game, inspect live.log and runs, check Mods/a-wonder-qa-temporary before restarting, and recover from your backup if needed. Never commit these artifacts. No credentials, game binaries or game assets are bundled.

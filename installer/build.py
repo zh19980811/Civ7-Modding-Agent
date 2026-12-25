@@ -78,6 +78,9 @@ with zipfile.ZipFile(
             z.write(file, "deps/" + rel.as_posix())
     for k in [
         "server.py",
+        "steam_locale_api.py",
+        "workshop_locales.py",
+        "WORKSHOP.md",
         "run.py",
         "settings.py",
         "restore_auto.py",
